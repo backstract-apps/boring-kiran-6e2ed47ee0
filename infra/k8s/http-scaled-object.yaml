@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: boring-kiran-6e2ed47ee0-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-707cdd-coll-64d6c33d79354c3bbb3d4e732f0542aa/ # e.g. /infallible-naveen-... boring-kiran-6e2ed47ee0/
+  scaleTargetRef:
+    name: boring-kiran-6e2ed47ee0-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: boring-kiran-6e2ed47ee0-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
